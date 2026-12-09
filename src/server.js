@@ -24,14 +24,14 @@ let libri = [
 let nextId = 3;
 
 app.get("/libri/", (req, res) => {
-  return res.json(JSON.stringify(libri, null, ""));
+  return res.json(libri);
 });
 
 function idOK(req, res) {
-  if (req.params.id > libri.length() - 1) {
+  if (req.params.id > libri.length - 1) {
     res
       .status(404)
-      .send(JSON.stringify({ errore: "Libro non trovato" }, null, ""));
+      .json({ errore: "Libro non trovato" });
     return false;
   }
   return true;
@@ -42,7 +42,7 @@ app.get("/libri/:id", (req, res) => {
     return console.log("[ERR]: ID non trovato");
   }
 
-  return res.json(JSON.stringify(libri[req.params.id - 1], null, ""));
+  return res.json(libri[req.params.id - 1]);
 });
 
 function validBody(res, body) {
@@ -54,7 +54,7 @@ function validBody(res, body) {
   ) {
     res
       .status(400)
-      .send(JSON.stringify({ errore: "Parametri errati" }, null, ""));
+      .json({ errore: "Parametri errati" });
     return false;
   }
   return true;
@@ -65,16 +65,16 @@ function addLibro(res, body) {
     return console.log("[ERR]: addLibro() --> validBody() False");
   }
 
-  libri.append({
+  libri.push({
     id: nextId,
-    titolo: body.title,
-    autori: body.autore,
+    titolo: body.titolo,
+    autore: body.autore,
     anno: body.anno,
     disponibile: true,
   });
   nextId++;
 
-  return res.status(201).send(JSON.stringify({ status: "Ok" }, null, ""));
+  return res.status(201).json({ status: "Ok" });
 }
 
 app.post("/libri/", (req, res) => {
@@ -89,7 +89,7 @@ function updateBook(res, body, id) {
   }
 
   libri[id - 1] = body;
-  return res.status(200).send(JSON.stringify({ status: "Ok" }, null, ""));
+  return res.status(200).json({ status: "Ok" });
 }
 
 app.put("/libri/:id", (req, res) => {
@@ -129,7 +129,7 @@ app.delete("/libri/:id", (req, res) => {
     return console.log("[ERR]: ID non trovato");
   }
 
-  libri[id - 1] = {};
+  libri.splice(id - 1, 1);
   return res.sendStatus(204);
 });
 
