@@ -1,0 +1,25 @@
+{
+  "name": "tps_restfull",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "run": "node src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Star08-web-Scuola/TPS_Restfull.git"
+  },
+  "keywords": [],
+  "author": "Star08-web",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Star08-web-Scuola/TPS_Restfull/issues"
+  },
+  "homepage": "https://github.com/Star08-web-Scuola/TPS_Restfull#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
